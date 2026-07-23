@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formelkatalog — Physik &amp; Materialwissenschaft</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1620;
+    --bg-soft:#131c29;
+    --surface:#182233;
+    --surface-2:#1e2a3d;
+    --hairline:#2b3a50;
+    --text:#eef2f6;
+    --text-muted:#8fa0b5;
+    --text-faint:#5d6f86;
+    --gold:#e8c468;
+    --ring:#4fd1c5;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 600px at 12% -8%, #16233a 0%, transparent 60%),
+      radial-gradient(900px 500px at 105% 10%, #1a2438 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px;}
+
+  /* ---------- Header ---------- */
+  header.top{
+    display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;
+    border-bottom:1px solid var(--hairline);
+    padding-bottom:20px;margin-bottom:22px;
+  }
+  .title-block .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:6px;
+  }
+  .title-block h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,4vw,38px);
+    margin:0;line-height:1.05;letter-spacing:-.01em;
+  }
+  .title-block p{margin:8px 0 0;color:var(--text-muted);font-size:14.5px;max-width:520px;}
+  .counter-chip{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-muted);
+    border:1px solid var(--hairline);border-radius:8px;padding:8px 12px;white-space:nowrap;
+  }
+  .counter-chip b{color:var(--text);font-weight:700;}
+
+  /* ---------- Mode switch + search ---------- */
+  .controls-row{
+    display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px;
+  }
+  .mode-switch{
+    display:inline-flex;border:1px solid var(--hairline);border-radius:10px;overflow:hidden;background:var(--surface);
+  }
+  .mode-switch button{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;
+    background:transparent;border:none;color:var(--text-muted);padding:10px 18px;cursor:pointer;
+    display:flex;align-items:center;gap:8px;transition:background .15s, color .15s;
+  }
+  .mode-switch button.active{background:var(--ring);color:#0b1420;}
+  .mode-switch button:not(.active):hover{color:var(--text);}
+
+  .search-box{position:relative;flex:1;min-width:220px;max-width:340px;}
+  .search-box input{
+    width:100%;background:var(--surface);border:1px solid var(--hairline);border-radius:10px;
+    color:var(--text);padding:10px 14px 10px 34px;font-size:14px;font-family:'Inter',sans-serif;
+  }
+  .search-box input:focus{outline:2px solid var(--ring);outline-offset:1px;}
+  .search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-faint);}
+
+  /* ---------- Category tabs ---------- */
+  .tabs{
+    display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;
+  }
+  .tab{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    border:1px solid var(--hairline);border-radius:999px;padding:7px 13px 7px 10px;
+    background:var(--surface);color:var(--text-muted);cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;transition:.15s;
+    user-select:none;
+  }
+  .tab .dot{width:8px;height:8px;border-radius:50%;flex:none;}
+  .tab:hover{color:var(--text);border-color:var(--text-faint);}
+  .tab.active{color:#0b1420;border-color:transparent;}
+
+  /* ---------- Browse grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;
+  }
+  .card{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:14px;
+    padding:16px 16px 14px;position:relative;cursor:pointer;transition:border-color .15s, transform .1s;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:var(--accent,#e8c468);
+  }
+  .card:hover{border-color:var(--text-faint);}
+  .card .punch{
+    position:absolute;top:14px;right:14px;width:7px;height:7px;border-radius:50%;
+    background:var(--bg);box-shadow:inset 0 0 0 1px var(--hairline);
+  }
+  .card .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent,#e8c468);margin-bottom:6px;
+  }
+  .card h3{
+    font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 10px;padding-right:16px;line-height:1.25;
+  }
+  .card .formula{
+    background:var(--surface-2);border-radius:10px;padding:12px 10px;overflow-x:auto;
+    font-size:15px;margin-bottom:8px;
+  }
+  .card .formula .katex{font-size:1.05em;}
+  .card .hint{font-size:12px;color:var(--text-faint);display:flex;align-items:center;gap:6px;}
+  .card .hint svg{transition:transform .2s;flex:none;}
+  .card.open .hint svg{transform:rotate(180deg);}
+
+  .detail{
+    max-height:0;overflow:hidden;transition:max-height .25s ease;
+  }
+  .card.open .detail{max-height:600px;margin-top:12px;}
+  .detail-inner{border-top:1px dashed var(--hairline);padding-top:12px;}
+  .detail-row{margin-bottom:10px;}
+  .detail-label{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--text-faint);margin-bottom:4px;
+  }
+  .unit-badge{
+    display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg);
+    border:1px solid var(--hairline);border-radius:6px;padding:3px 9px;color:var(--gold);
+  }
+  .symbol-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;}
+  .symbol-list li{font-size:13px;color:var(--text-muted);display:flex;gap:8px;align-items:baseline;}
+  .symbol-list .sym{font-family:'JetBrains Mono',monospace;color:var(--text);min-width:34px;}
+  .app-text{font-size:13px;color:var(--text-muted);line-height:1.55;}
+  .dup-note{font-size:11.5px;color:var(--text-faint);margin-top:8px;font-style:italic;}
+
+  .empty-state{
+    grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-faint);
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+  }
+
+  /* ---------- Flashcard mode ---------- */
+  #flashView{display:none;}
+  .flash-top{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:26px;
+  }
+  .progress-track{
+    flex:1;min-width:160px;height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden;
+  }
+  .progress-fill{height:100%;background:var(--ring);transition:width .2s;}
+  .flash-meta{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text-muted);white-space:nowrap;}
+  .icon-btn{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:9px;color:var(--text-muted);
+    padding:8px 12px;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;display:inline-flex;gap:6px;align-items:center;
+  }
+  .icon-btn:hover{color:var(--text);border-color:var(--text-faint);}
+
+  .flash-stage{
+    max-width:640px;margin:0 auto 26px;
+  }
+  .flash-card{
+    position:relative;min-height:340px;max-height:70vh;overflow-y:auto;
+    border-radius:18px;border:1px solid var(--hairline);background:var(--surface);
+    padding:30px 28px;cursor:pointer;transition:transform .12s ease;
+  }
+  .flash-card:active{transform:scale(0.99);}
+  .flash-card::before{
+    content:"";position:absolute;top:0;left:22px;width:44px;height:14px;border-radius:0 0 8px 8px;
+    background:var(--accent,#e8c468);opacity:.85;
+  }
+  @keyframes flipPulse{
+    0%{transform:scaleX(1);}
+    48%{transform:scaleX(0.05);}
+    52%{transform:scaleX(0.05);}
+    100%{transform:scaleX(1);}
+  }
+  .flash-card.animating{animation:flipPulse .32s ease;}
+
+  #faceContent.front-mode{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    min-height:270px;height:100%;
+  }
+  #faceContent.front-mode .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--accent,#e8c468);margin-bottom:14px;
+  }
+  #faceContent.front-mode h2{font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0 0 16px;line-height:1.2;}
+  #faceContent.front-mode .flip-hint{font-size:12.5px;color:var(--text-faint);margin-top:10px;}
+  #faceContent.front-mode .qmark{font-family:'Space Grotesk',sans-serif;font-size:44px;color:var(--text-faint);}
+
+  #faceContent.back-mode .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--accent,#e8c468);margin-bottom:10px;padding-left:50px;
+  }
+  #faceContent.back-mode .formula{background:var(--surface-2);border-radius:10px;padding:14px 12px;margin-bottom:14px;font-size:16px;overflow-x:auto;}
+
+  .flash-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .flash-nav button{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;
+    background:var(--surface);border:1px solid var(--hairline);color:var(--text);
+    padding:11px 18px;border-radius:10px;cursor:pointer;transition:.15s;
+  }
+  .flash-nav button:hover{border-color:var(--ring);}
+  .flash-nav button.primary{background:var(--ring);color:#0b1420;border-color:transparent;}
+  .flash-nav button:disabled{opacity:.35;cursor:default;}
+
+  footer.note{
+    text-align:center;color:var(--text-faint);font-size:12px;margin-top:50px;font-family:'JetBrains Mono',monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .flash-card, .detail, .progress-fill{transition:none !important;}
+  }
+  @media (max-width:640px){
+    .flash-card{padding:22px 18px;}
+    #faceContent.front-mode h2{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="title-block">
+      <div class="eyebrow">Karteikasten · 57 Formeln</div>
+      <h1>Formelkatalog</h1>
+      <p>Physik &amp; Materialwissenschaft — von Grundgrößen bis Halbleiterphysik. Klicke eine Karte auf, um Einheit, Formelzeichen und Anwendung zu sehen.</p>
+    </div>
+    <div class="counter-chip" id="counterChip"><b>57</b> Formeln in <b>10</b> Kategorien</div>
+  </header>
+
+  <div class="controls-row">
+    <div class="mode-switch">
+      <button id="btnBrowse" class="active">📇 Nachschlagen</button>
+      <button id="btnFlash">🔁 Karteikarten</button>
+    </div>
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="Formel oder Größe suchen…">
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <!-- BROWSE MODE -->
+  <main id="browseView">
+    <div class="grid" id="cardGrid"></div>
+  </main>
+
+  <!-- FLASHCARD MODE -->
+  <main id="flashView">
+    <div class="flash-top">
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="flash-meta" id="flashMeta">0 / 0</div>
+      <button class="icon-btn" id="shuffleBtn">🔀 Mischen</button>
+    </div>
+
+    <div class="flash-stage">
+      <div class="flash-card" id="flashCard">
+        <div id="faceContent"></div>
+      </div>
+    </div>
+
+    <div class="flash-nav">
+      <button id="prevBtn">← Zurück</button>
+      <button id="flipBtn" class="primary">Umdrehen</button>
+      <button id="nextBtn">Weiter →</button>
+    </div>
+  </main>
+
+  <footer class="note">Formelsammlung · zum Lernen &amp; Nachschlagen · Kategorien sind auch als Filter für den Karteikarten-Modus nutzbar</footer>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const categories = [
+  {id:'grund',   label:'Grundgrößen & Stoffmenge',              color:'#e8c468'},
+  {id:'elek',    label:'Elektrizitätslehre – Grundlagen',         color:'#60a5fa'},
+  {id:'leit',    label:'Elektrische Leitfähigkeit',               color:'#4fd1c5'},
+  {id:'kond',    label:'Kondensator & Dielektrikum',              color:'#a78bfa'},
+  {id:'mag',     label:'Magnetismus & Wellen',                    color:'#f472b6'},
+  {id:'krist',   label:'Kristallstruktur',                        color:'#86e08a'},
+  {id:'quant',   label:'Quantenmechanik & Atomphysik',            color:'#e8836b'},
+  {id:'thermo',  label:'Thermodynamik',                           color:'#fbbf24'},
+  {id:'kern',    label:'Kernphysik',                              color:'#c084fc'},
+  {id:'sonst',   label:'Materialeigenschaften & Halbleiter',      color:'#38bdf8'},
+];
+const catMap = Object.fromEntries(categories.map(c=>[c.id,c]));
+
+const formulas = [
+  // ---- GRUNDGRÖSSEN ----
+  {cat:'grund', name:'Dichte', latex:'\\rho = \\dfrac{m}{V}', unit:'kg/m^3 (oft g/cm^3)',
+    vars:[['\\rho','Dichte'],['m','Masse'],['V','Volumen']],
+    app:'Materialidentifikation und Vergleich von Stoffen; Grundlage für Masse-Volumen-Umrechnungen.'},
+  {cat:'grund', name:'Stoffmenge', latex:'n_{\\text{mol}} = \\dfrac{m}{M}', unit:'mol',
+    vars:[['n_{mol}','Stoffmenge'],['m','Masse in g'],['M','molare Masse in g/mol']],
+    app:'Umrechnung zwischen eingewogener Masse und Stoffmenge, z. B. bei Reaktionsgleichungen.'},
+  {cat:'grund', name:'Atomanzahl', latex:'N_{\\text{Atom}} = n_{\\text{mol}} \\cdot N_A', unit:'dimensionslos (Teilchenzahl)',
+    vars:[['N_{Atom}','Anzahl Atome/Teilchen'],['n_{mol}','Stoffmenge'],['N_A','Avogadro-Konstante']],
+    app:'Berechnung der absoluten Teilchenzahl aus einer gegebenen Stoffmenge.'},
+  {cat:'grund', name:'Avogadro-Konstante', latex:'N_A = 6{,}022\\cdot10^{23}\\ \\mathrm{mol^{-1}}', unit:'1/mol',
+    vars:[['N_A','Teilchen pro Mol']],
+    app:'Universelle Naturkonstante; Bindeglied zwischen makroskopischer Stoffmenge und mikroskopischer Teilchenzahl.'},
+  {cat:'grund', name:'Atomdichte', latex:'n_{\\text{Atom}} = \\dfrac{N_{\\text{Atom}}}{V}', unit:'1/m^3',
+    vars:[['n_{Atom}','Atome pro Volumen'],['N_{Atom}','Atomanzahl'],['V','Volumen']],
+    app:'Grundlage für Packungsdichte- und Gitterkonstanten-Berechnungen in der Kristallographie.'},
+  {cat:'grund', name:'Elektronendichte', latex:'n_e = \\dfrac{N_e}{V} = n_{\\text{Atom}}\\cdot z', unit:'1/m^3',
+    vars:[['n_e','freie Elektronen pro Volumen'],['N_e','Elektronenanzahl'],['z','Valenzelektronenzahl pro Atom']],
+    app:'Zentrale Größe im Drude-Modell; geht in Leitfähigkeit σ und Plasmafrequenz ω ein.'},
+  {cat:'grund', name:'Stoffmengenkonzentration', latex:'c = \\dfrac{n}{V} = \\dfrac{\\rho}{M}', unit:'mol/m^3 (oft mol/L)',
+    vars:[['c','Konzentration'],['n','Stoffmenge'],['V','Volumen'],['\\rho','Dichte'],['M','molare Masse']],
+    app:'Beschreibung von Lösungen und Dotierkonzentrationen; Ausgangspunkt für die Gitterkonstantenbestimmung (siehe nächste Karte).'},
+  {cat:'grund', name:'Teilchendichte & Einheitszellendichte', latex:'n_i=c\\cdot N_A,\\quad N_{ez}=\\dfrac{n_i}{n},\\quad V_{ez}=\\dfrac{1}{N_{ez}},\\quad a=\\sqrt[3]{V_{ez}}',
+    unit:'n_i in 1/m^3 · V_{ez} in m^3 · a in m',
+    vars:[['n_i','Teilchendichte'],['N_{ez}','Zellen pro Volumen'],['n','Atome pro Einheitszelle (z. B. 4 bei FCC)'],['V_{ez}','Volumen einer Einheitszelle'],['a','Gitterkonstante']],
+    app:'Rückrechnung von der makroskopischen Konzentration c auf die Gitterkonstante a eines Kristalls.'},
+
+  // ---- ELEKTRIZITÄTSLEHRE GRUNDLAGEN ----
+  {cat:'elek', name:'Kraft im elektrischen Feld', latex:'F = qE', unit:'N',
+    vars:[['F','Kraft'],['q','Ladung'],['E','elektrische Feldstärke']],
+    app:'Bewegung geladener Teilchen im E-Feld, z. B. Elektronenstrahl-Ablenkung.'},
+  {cat:'elek', name:'Elektrisches Feld (Plattenkondensator)', latex:'E = \\dfrac{U}{d}', unit:'V/m',
+    vars:[['E','elektrische Feldstärke'],['U','Spannung'],['d','Plattenabstand']],
+    app:'Homogenes Feld zwischen den Platten eines Kondensators.'},
+  {cat:'elek', name:'Elektrische Arbeit', latex:'W = qU', unit:'J',
+    vars:[['W','Arbeit / Energie'],['q','Ladung'],['U','Spannung']],
+    app:'Energie beim Verschieben bzw. Beschleunigen einer Ladung durch eine Spannung.'},
+  {cat:'elek', name:'Elektrische Leistung', latex:'P = UI', unit:'W',
+    vars:[['P','Leistung'],['U','Spannung'],['I','Stromstärke']],
+    app:'Leistungsumsatz in elektrischen Bauteilen.'},
+  {cat:'elek', name:"Ohm'sches Gesetz", latex:'R = \\dfrac{U}{I}', unit:'\\Omega',
+    vars:[['R','Widerstand'],['U','Spannung'],['I','Stromstärke']],
+    app:'Grundgesetz für lineare (ohmsche) Widerstände.'},
+  {cat:'elek', name:'Ladung aus Stromfluss', latex:'Q = I\\cdot t', unit:'C',
+    vars:[['Q','Ladung'],['I','Stromstärke'],['t','Zeit']],
+    app:'Ladungstransport bei zeitlich konstantem Strom.'},
+  {cat:'elek', name:'Ladung auf dem Kondensator', latex:'C=\\dfrac{Q}{U}\\ \\Leftrightarrow\\ Q=CU', unit:'C (bzw. F für C)',
+    vars:[['C','Kapazität'],['Q','Ladung'],['U','Spannung']],
+    app:'Verknüpft die gespeicherte Ladung eines Kondensators mit Kapazität und Spannung.',
+    note:'Kommt im Ausgangsmaterial doppelt vor ("Ladung auf dem Kondensator" und "Q=CU") — hier zusammengefasst.'},
+
+  // ---- LEITFÄHIGKEIT ----
+  {cat:'leit', name:'Widerstand aus Leitfähigkeit / spez. Widerstand', latex:'R=\\dfrac{\\rho_{el}\\,l}{A}=\\dfrac{l}{\\kappa A}\\quad\\left(\\rho_{el}=\\dfrac{1}{\\kappa}=\\dfrac{1}{\\sigma}\\right)',
+    unit:'\\Omega',
+    vars:[['R','Widerstand'],['\\rho_{el}','spezifischer Widerstand'],['l','Leiterlänge'],['A','Querschnittsfläche'],['\\kappa,\\sigma','Leitfähigkeit']],
+    app:'Dimensionierung von Leitern; Zusammenhang zwischen Geometrie und Materialeigenschaft.',
+    note:'Fasst die zwei äquivalenten Formen R=ρl/A und R=l/(κA) zusammen (ρ=1/σ).'},
+  {cat:'leit', name:'Leitwert', latex:'G=\\dfrac{\\sigma A}{l}', unit:'S (Siemens)',
+    vars:[['G','Leitwert'],['\\sigma','Leitfähigkeit'],['A','Querschnitt'],['l','Länge']],
+    app:'Kehrwert des Widerstands; praktisch bei Parallelschaltungen.'},
+  {cat:'leit', name:'Elektrische Leitfähigkeit (allgemein)', latex:'\\sigma(T)=q\\cdot n\\cdot\\mu_n(T)', unit:'S/m',
+    vars:[['\\sigma','Leitfähigkeit'],['q','Ladung des Trägers'],['n','Ladungsträgerdichte'],['\\mu_n(T)','(temperaturabhängige) Beweglichkeit']],
+    app:'Grundformel der Leitfähigkeit für Metalle und Halbleiter.'},
+  {cat:'leit', name:'Leitfähigkeit mit Elektronen und Löchern', latex:'\\sigma=q\\,(n\\mu_n+p\\mu_p)', unit:'S/m',
+    vars:[['n,p','Elektronen-/Löcherdichte'],['\\mu_n,\\mu_p','Beweglichkeit Elektronen/Löcher']],
+    app:'Leitfähigkeit in Halbleitern mit Beiträgen beider Ladungsträgerarten.'},
+  {cat:'leit', name:"Stromdichte (lokales Ohm'sches Gesetz)", latex:'J=\\sigma E', unit:'A/m^2',
+    vars:[['J','Stromdichte'],['\\sigma','Leitfähigkeit'],['E','elektrisches Feld']],
+    app:'Verknüpft lokal Feld und Stromdichte im Material.'},
+  {cat:'leit', name:'Stromdichte aus Driftgeschwindigkeit', latex:'J=nqv_d', unit:'A/m^2',
+    vars:[['n','Ladungsträgerdichte'],['q','Elementarladung'],['v_d','Driftgeschwindigkeit']],
+    app:'Mikroskopisches Bild des Ladungstransports im Leiter.'},
+  {cat:'leit', name:'Driftgeschwindigkeit', latex:'v_d=\\mu E', unit:'m/s',
+    vars:[['v_d','Driftgeschwindigkeit'],['\\mu','Beweglichkeit'],['E','elektrisches Feld']],
+    app:'Geschwindigkeit der Ladungsträger im angelegten Feld.'},
+  {cat:'leit', name:'Beweglichkeit aus Stoßzeit', latex:'\\mu=\\dfrac{q\\tau}{m^*}', unit:'m^2/(V\\,s)',
+    vars:[['\\mu','Beweglichkeit'],['\\tau','mittlere Stoßzeit'],['m^*','effektive Masse']],
+    app:'Mikroskopisches Drude-Modell der Ladungsträgerbeweglichkeit.'},
+  {cat:'leit', name:'Drude-Modell: Leitfähigkeit des freien Elektronengases', latex:'\\sigma=\\dfrac{q^2 n\\lambda}{3mkT}', unit:'S/m',
+    vars:[['\\lambda','mittlere freie Weglänge'],['m','Elektronenmasse'],['k','Boltzmann-Konstante'],['T','Temperatur']],
+    app:'Temperaturabhängigkeit der Leitfähigkeit im klassischen Elektronengasmodell.'},
+
+  // ---- KONDENSATOR ----
+  {cat:'kond', name:'Kapazität Plattenkondensator', latex:'C=\\varepsilon_0\\varepsilon_r\\dfrac{A}{d}', unit:'F',
+    vars:[['C','Kapazität'],['\\varepsilon_0','elektrische Feldkonstante'],['\\varepsilon_r','relative Permittivität'],['A','Plattenfläche'],['d','Plattenabstand']],
+    app:'Auslegung von Kondensatoren; Einfluss eines Dielektrikums auf die Kapazität.'},
+  {cat:'kond', name:'Clausius-Mossotti-Beziehung', latex:'\\dfrac{\\varepsilon_r-1}{\\varepsilon_r+2}=\\dfrac{N\\alpha_E}{3\\varepsilon_0}', unit:'dimensionslos',
+    vars:[['\\varepsilon_r','relative Permittivität'],['N','Teilchendichte'],['\\alpha_E','elektronische Polarisierbarkeit']],
+    app:'Verbindet die mikroskopische Polarisierbarkeit einzelner Atome mit der makroskopischen Dielektrizitätszahl.'},
+
+  // ---- MAGNETISMUS & WELLEN ----
+  {cat:'mag', name:'Magnetische Flussdichte', latex:'B=\\mu_0 H\\ \\ (\\text{Vakuum})\\qquad\\qquad B=\\mu H,\\ \\ \\mu=\\mu_0\\mu_r\\ \\ (\\text{Materie})', unit:'T',
+    vars:[['B','magnetische Flussdichte'],['H','magnetische Feldstärke'],['\\mu_0','magnetische Feldkonstante'],['\\mu_r','relative Permeabilität']],
+    app:'Feld-Fluss-Zusammenhang im Vakuum bzw. in magnetisierbarer Materie.',
+    note:'Fasst B=μ₀H (Vakuum) und die allgemeine Form B=μH mit μ=μ₀μᵣ zusammen.'},
+  {cat:'mag', name:'Kritische Feldstärke (Supraleiter)', latex:'H_C(T)=H_0\\left(1-\\left(\\dfrac{T}{T_C}\\right)^2\\right)', unit:'A/m',
+    vars:[['H_C(T)','kritisches Feld bei Temperatur T'],['H_0','kritisches Feld bei T=0'],['T_C','Sprungtemperatur']],
+    app:'Grenzfeld, oberhalb dessen die Supraleitung zusammenbricht.'},
+  {cat:'mag', name:'Gyromagnetischer (Landé-)Faktor', latex:'g=1+\\dfrac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}', unit:'dimensionslos',
+    vars:[['J','Gesamtdrehimpulsquantenzahl'],['S','Spinquantenzahl'],['L','Bahndrehimpulsquantenzahl']],
+    app:'Bestimmt die Aufspaltung der Energieniveaus im Magnetfeld (Zeeman-Effekt).'},
+  {cat:'mag', name:'Magnetisches Moment (Atom)', latex:'\\vec\\mu=-g\\dfrac{\\mu_B}{\\hbar}\\vec J\\ \\ \\Rightarrow\\ \\ |\\mu|=g\\mu_B\\sqrt{J(J+1)}', unit:'J/T (=A\\,m^2)',
+    vars:[['\\mu_B','Bohrsches Magneton'],['g','Landé-Faktor'],['\\vec J','Gesamtdrehimpuls']],
+    app:'Paramagnetisches Moment von Atomen/Ionen mit ungepaarten Elektronen.',
+    note:'Vektorielle und betragsmäßige Schreibweise aus dem Ausgangsmaterial sind hier zusammengefasst.'},
+  {cat:'mag', name:'Poynting-Vektor', latex:'\\vec S=\\dfrac{\\vec E\\times\\vec B}{\\mu_0}', unit:'W/m^2',
+    vars:[['\\vec S','Energiestromdichte'],['\\vec E,\\vec B','elektrisches / magnetisches Feld']],
+    app:'Energietransport und -richtung elektromagnetischer Wellen.'},
+  {cat:'mag', name:'Plasmafrequenz', latex:'\\omega=\\sqrt{\\dfrac{q^2 n_e}{\\varepsilon_0 m_e}}', unit:'rad/s',
+    vars:[['\\omega','Plasmafrequenz'],['n_e','Elektronendichte'],['m_e','Elektronenmasse']],
+    app:'Grenzfrequenz: unterhalb reflektiert ein Metall/Plasma Licht, oberhalb wird es durchlässig.'},
+
+  // ---- KRISTALLSTRUKTUR ----
+  {cat:'krist', name:'Packungsdichte', latex:'\\eta=\\dfrac{\\text{Volumen aller Atome in der Zelle}}{\\text{Volumen der Einheitszelle}}', unit:'dimensionslos (0…1)',
+    vars:[['\\eta','Packungsdichte']],
+    app:'Vergleich von Kristallstrukturen, z. B. FCC ≈ 74 %, BCC ≈ 68 %.'},
+  {cat:'krist', name:'Nächster-Nachbar-Abstand (FCC)', latex:'d=\\dfrac{\\sqrt2}{2}a=2r,\\quad r=\\dfrac{\\sqrt2}{4}a', unit:'m (meist pm)',
+    vars:[['d','Nächster-Nachbar-Abstand'],['a','Gitterkonstante'],['r','Atomradius']],
+    app:'Bestimmung des Atomradius aus der Gitterkonstante einer kubisch-flächenzentrierten Struktur.'},
+  {cat:'krist', name:'Oktaederlücke (Zwischengitteratom-Radius)', latex:'\\text{KFZ: }r=(\\sqrt2-1)R\\approx0{,}414R\\qquad\\text{KRZ: }r=\\left(\\tfrac{2}{\\sqrt3}-1\\right)R\\approx0{,}15R', unit:'m',
+    vars:[['r','max. Radius eines Zwischengitteratoms'],['R','Radius des Wirtsatoms']],
+    app:'Abschätzung, ob ein Fremdatom (z. B. Kohlenstoff in Eisen) in eine Gitterlücke passt.'},
+  {cat:'krist', name:'Elementarzelle (Volumen)', latex:'V=(\\vec a\\times\\vec b)\\cdot\\vec c', unit:'m^3',
+    vars:[['\\vec a,\\vec b,\\vec c','Gittervektoren der Einheitszelle']],
+    app:'Grundlage für Dichteberechnungen aus der Kristallstruktur (Spatprodukt der Basisvektoren).'},
+
+  // ---- QUANTENMECHANIK & ATOMPHYSIK ----
+  {cat:'quant', name:'Photonenenergie', latex:'E=hf', unit:'J (oft eV)',
+    vars:[['E','Photonenenergie'],['h','Planck-Konstante'],['f','Frequenz']],
+    app:'Photoeffekt; Photonenenergie aus Frequenz bzw. Wellenlänge des Lichts.'},
+  {cat:'quant', name:'Emission / Absorption (Bohr)', latex:'\\Delta E=E_n-E_m=hf', unit:'J',
+    vars:[['E_n,E_m','Energieniveaus'],['f','Frequenz des emittierten/absorbierten Photons']],
+    app:'Erklärt diskrete Spektrallinien beim Übergang zwischen Energieniveaus.'},
+  {cat:'quant', name:'Rydberg-Formel', latex:'\\dfrac1\\lambda=R_\\infty\\left(\\dfrac1{m^2}-\\dfrac1{n^2}\\right)', unit:'1/m',
+    vars:[['\\lambda','Wellenlänge der Spektrallinie'],['R_\\infty','Rydberg-Konstante'],['m,n','Hauptquantenzahlen (m<n)']],
+    app:'Berechnung der Spektrallinien des Wasserstoffatoms (Lyman-, Balmer-Serie, …).'},
+  {cat:'quant', name:'Bohrsches Postulat (Drehimpuls)', latex:'L=m_e v r=n\\hbar', unit:'J\\,s',
+    vars:[['L','Bahndrehimpuls'],['v','Bahngeschwindigkeit'],['r','Bahnradius'],['n','Hauptquantenzahl']],
+    app:'Quantisierungsbedingung im Bohrschen Atommodell.'},
+  {cat:'quant', name:'Wellenfunktion im 1D-Potentialkasten', latex:'\\Psi(x)=\\sqrt{\\dfrac2L}\\sin(kx),\\quad k=\\dfrac{n\\pi}{L}', unit:'1/\\sqrt{m}',
+    vars:[['\\Psi(x)','Wellenfunktion'],['L','Kastenlänge'],['k','Wellenzahl'],['n','Quantenzahl']],
+    app:'Modellsystem „Teilchen im Kasten" der Quantenmechanik.'},
+  {cat:'quant', name:'Energieniveaus im Potentialkasten', latex:'E_n=\\dfrac{n^2h^2}{8mL^2}', unit:'J',
+    vars:[['E_n','Energie des n-ten Niveaus'],['m','Teilchenmasse'],['L','Kastenlänge']],
+    app:'Quantisierte Energiezustände eingesperrter Teilchen (z. B. Elektron im Potentialtopf).'},
+  {cat:'quant', name:'Heisenbergsche Unschärferelation', latex:'\\Delta x\\,\\Delta p\\geq\\dfrac{\\hbar}{2}', unit:'J\\,s',
+    vars:[['\\Delta x','Ortsunschärfe'],['\\Delta p','Impulsunschärfe']],
+    app:'Fundamentale Grenze der gleichzeitigen Messgenauigkeit von Ort und Impuls.'},
+  {cat:'quant', name:'Interferenzbedingungen (Doppelspalt)', latex:'\\Delta l=n\\lambda\\ (\\text{konstruktiv}),\\qquad \\Delta l=\\left(n+\\tfrac12\\right)\\lambda\\ (\\text{destruktiv})', unit:'m',
+    vars:[['\\Delta l','Gangunterschied'],['\\lambda','Wellenlänge'],['n','ganze Zahl']],
+    app:'Bestimmt die Lage von Maxima/Minima im Interferenzmuster — auch bei Materiewellen.'},
+
+  // ---- THERMODYNAMIK ----
+  {cat:'thermo', name:'1. Hauptsatz der Thermodynamik', latex:'\\Delta U=\\Delta Q+\\Delta W', unit:'J',
+    vars:[['\\Delta U','Änderung der inneren Energie'],['\\Delta Q','zugeführte Wärme'],['\\Delta W','verrichtete Arbeit']],
+    app:'Energieerhaltung in thermodynamischen Prozessen.'},
+  {cat:'thermo', name:'Kinetische Energie', latex:'E_{kin}=\\tfrac12 mv^2', unit:'J',
+    vars:[['m','Masse'],['v','Geschwindigkeit']],
+    app:'Bewegungsenergie von Teilchen, z. B. in der kinetischen Gastheorie.'},
+  {cat:'thermo', name:'Innere Energie idealer Gase', latex:'U=c_v nT,\\quad U_{mono}=\\tfrac32 nRT,\\quad U_{di}=\\tfrac52 nRT', unit:'J',
+    vars:[['c_v','molare Wärmekapazität bei konst. Volumen'],['n','Stoffmenge'],['R','universelle Gaskonstante']],
+    app:'Innere Energie in Abhängigkeit der Freiheitsgrade (einatomig vs. zweiatomig).'},
+  {cat:'thermo', name:'Ideales Gasgesetz', latex:'pV=nRT=NkT', unit:'—',
+    vars:[['p','Druck'],['V','Volumen'],['n','Stoffmenge'],['N','Teilchenzahl'],['k','Boltzmann-Konstante']],
+    app:'Zustandsgleichung idealer Gase; verknüpft p, V, T und Stoffmenge.'},
+  {cat:'thermo', name:"Fick'sche Gesetze (Wärmestrom)", latex:'\\dot Q=\\dfrac{dQ}{dt}=-\\kappa A\\dfrac{\\partial T}{\\partial x}', unit:'W',
+    vars:[['\\dot Q','Wärmestrom'],['\\kappa','Wärmeleitfähigkeit'],['\\partial T/\\partial x','Temperaturgradient']],
+    app:'Beschreibt Wärmeleitung in Festkörpern (analog zur Diffusion).'},
+  {cat:'thermo', name:'Stefan-Boltzmann-Gesetz (Wärmestrahlung)', latex:'\\dot Q_{rad}=\\varepsilon\\sigma A T^4', unit:'W',
+    vars:[['\\varepsilon','Emissionsgrad'],['\\sigma','Stefan-Boltzmann-Konstante'],['A','Fläche'],['T','absolute Temperatur']],
+    app:'Abgestrahlte Leistung eines (grauen/schwarzen) Körpers durch Wärmestrahlung.'},
+
+  // ---- KERNPHYSIK ----
+  {cat:'kern', name:'Radioaktiver Zerfall', latex:'m(t)=m_0\\left(\\tfrac12\\right)^{t/t_{HWZ}}', unit:'kg (oder Anzahl)',
+    vars:[['m_0','Anfangsmenge'],['t_{HWZ}','Halbwertszeit']],
+    app:'Beschreibt den exponentiellen Abbau radioaktiver Substanzen; Altersbestimmung, Aktivität.'},
+  {cat:'kern', name:'Massendefekt / Einstein-Beziehung', latex:'E=\\Delta m\\,c^2', unit:'J',
+    vars:[['\\Delta m','Massendefekt'],['c','Lichtgeschwindigkeit']],
+    app:'Kernbindungsenergie aus dem Massenunterschied von Kernbausteinen und Kern.'},
+
+  // ---- MATERIALEIGENSCHAFTEN & HALBLEITER ----
+  {cat:'sonst', name:'Grüneissche Regel', latex:'\\beta\\sim\\dfrac{1}{T_S}', unit:'1/K',
+    vars:[['\\beta','thermischer Ausdehnungskoeffizient'],['T_S','Schmelztemperatur']],
+    app:'Grobe Abschätzung des Ausdehnungskoeffizienten eines Materials aus seiner Schmelztemperatur.'},
+  {cat:'sonst', name:'Bindungsordnung (MO-Theorie)', latex:'\\text{Bindungsordnung}=\\dfrac{N_{bindend}-N_{antibindend}}{2}', unit:'dimensionslos',
+    vars:[['N_{bindend}','Elektronen in bindenden Orbitalen'],['N_{antibindend}','Elektronen in antibindenden Orbitalen']],
+    app:'Abschätzung der Bindungsstärke/-stabilität eines Moleküls aus der MO-Theorie.'},
+  {cat:'sonst', name:'Elektrostriktion', latex:'\\Delta l=\\beta E^2 l', unit:'m',
+    vars:[['\\beta','elektrostriktive Konstante'],['E','elektrisches Feld'],['l','Ausgangslänge']],
+    app:'Längenänderung eines Materials proportional zum Quadrat des angelegten Feldes (in allen Dielektrika).'},
+  {cat:'sonst', name:'Piezoelektrischer Effekt (reziprok)', latex:'\\Delta l=d_{33}\\cdot U', unit:'m',
+    vars:[['d_{33}','piezoelektrischer Koeffizient'],['U','angelegte Spannung']],
+    app:'Aktuatoren und Piezokristalle: Formänderung durch angelegte Spannung.'},
+  {cat:'sonst', name:'Intrinsische Ladungsträgerdichte', latex:'n_i(T)\\approx C\\cdot T^{3/2}\\cdot\\exp\\!\\left(-\\dfrac{E_g}{2k_BT}\\right)', unit:'1/m^3',
+    vars:[['E_g','Bandlücke'],['k_B','Boltzmann-Konstante'],['T','Temperatur']],
+    app:'Temperaturabhängigkeit der Ladungsträgerdichte in intrinsischen Halbleitern; Bandlückenbestimmung.'},
+];
+formulas.forEach((f,i)=>f.id=i);
+
+/* ================= STATE ================= */
+let activeCat = 'all';
+let searchTerm = '';
+let mode = 'browse';
+let deck = [];
+let deckIndex = 0;
+let flipped = false;
+
+/* ================= HELPERS ================= */
+function katexHTML(latex, display){
+  try{
+    return katex.renderToString(latex, {throwOnError:false, displayMode: !!display});
+  }catch(e){ return latex; }
+}
+function filteredFormulas(){
+  const term = searchTerm.trim().toLowerCase();
+  return formulas.filter(f=>{
+    if(activeCat!=='all' && f.cat!==activeCat) return false;
+    if(!term) return true;
+    return f.name.toLowerCase().includes(term) || f.app.toLowerCase().includes(term) ||
+      f.vars.some(v=>v[1].toLowerCase().includes(term));
+  });
+}
+
+/* ================= TABS ================= */
+function buildTabs(){
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  const all = document.createElement('div');
+  all.className = 'tab' + (activeCat==='all' ? ' active' : '');
+  all.style.background = activeCat==='all' ? '#e8eef3' : '';
+  all.innerHTML = `<span class="dot" style="background:#8fa0b5"></span>Alle`;
+  all.onclick = ()=>{ activeCat='all'; render(); };
+  tabs.appendChild(all);
+
+  categories.forEach(c=>{
+    const t = document.createElement('div');
+    t.className = 'tab' + (activeCat===c.id ? ' active' : '');
+    if(activeCat===c.id){ t.style.background=c.color; }
+    t.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.label}`;
+    t.onclick = ()=>{ activeCat = c.id; render(); };
+    tabs.appendChild(t);
+  });
+}
+
+/* ================= BROWSE VIEW ================= */
+function renderGrid(){
+  const grid = document.getElementById('cardGrid');
+  const list = filteredFormulas();
+  grid.innerHTML = '';
+  document.getElementById('counterChip').innerHTML =
+    `<b>${list.length}</b> von ${formulas.length} Formeln${activeCat!=='all' ? ' · '+catMap[activeCat].label : ''}`;
+
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty-state">Keine Formel gefunden für „${searchTerm}"</div>`;
+    return;
+  }
+
+  list.forEach(f=>{
+    const c = catMap[f.cat];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.setProperty('--accent', c.color);
+    card.innerHTML = `
+      <div class="punch"></div>
+      <div class="kicker">${c.label}</div>
+      <h3>${f.name}</h3>
+      <div class="formula">${katexHTML(f.latex, true)}</div>
+      <div class="hint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>Details anzeigen</div>
+      <div class="detail">
+        <div class="detail-inner">
+          <div class="detail-row">
+            <div class="detail-label">Einheit</div>
+            <span class="unit-badge">${f.unit}</span>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Formelzeichen</div>
+            <ul class="symbol-list">
+              ${f.vars.map(v=>`<li><span class="sym">${katexHTML(v[0],false)}</span><span>${v[1]}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Anwendung</div>
+            <div class="app-text">${f.app}</div>
+          </div>
+          ${f.note ? `<div class="dup-note">ℹ️ ${f.note}</div>` : ''}
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', ()=>{
+      card.classList.toggle('open');
+      const svg = card.querySelector('.hint');
+    });
+    grid.appendChild(card);
+  });
+}
+
+/* ================= FLASHCARD VIEW ================= */
+function buildDeck(shuffle){
+  deck = filteredFormulas().slice();
+  if(shuffle){
+    for(let i=deck.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [deck[i],deck[j]] = [deck[j],deck[i]];
+    }
+  }
+  deckIndex = 0;
+  flipped = false;
+  renderFlash();
+}
+
+function renderFlash(){
+  const total = deck.length;
+  document.getElementById('flashMeta').textContent = total ? `${deckIndex+1} / ${total}` : '0 / 0';
+  document.getElementById('progressFill').style.width = total ? `${((deckIndex+1)/total)*100}%` : '0%';
+
+  document.getElementById('prevBtn').disabled = deckIndex<=0;
+  document.getElementById('nextBtn').disabled = deckIndex>=total-1;
+
+  const card = document.getElementById('flashCard');
+  const content = document.getElementById('faceContent');
+
+  if(total===0){
+    card.style.setProperty('--accent','#5d6f86');
+    content.className = 'front-mode';
+    content.innerHTML = `<div class="qmark">∅</div><p class="flip-hint">Keine Formeln in dieser Auswahl.</p>`;
+    return;
+  }
+
+  const f = deck[deckIndex];
+  const c = catMap[f.cat];
+  card.style.setProperty('--accent', c.color);
+
+  if(!flipped){
+    content.className = 'front-mode';
+    content.innerHTML = `
+      <div class="kicker">${c.label}</div>
+      <h2>${f.name}</h2>
+      <div class="qmark">?</div>
+      <div class="flip-hint">Klicken zum Umdrehen</div>
+    `;
+  } else {
+    content.className = 'back-mode';
+    content.innerHTML = `
+      <div class="kicker">${f.name}</div>
+      <div class="formula">${katexHTML(f.latex, true)}</div>
+      <div class="detail-row">
+        <div class="detail-label">Einheit</div>
+        <span class="unit-badge">${f.unit}</span>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Formelzeichen</div>
+        <ul class="symbol-list">
+          ${f.vars.map(v=>`<li><span class="sym">${katexHTML(v[0],false)}</span><span>${v[1]}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Anwendung</div>
+        <div class="app-text">${f.app}</div>
+      </div>
+      ${f.note ? `<div class="dup-note">ℹ️ ${f.note}</div>` : ''}
+    `;
+  }
+}
+
+function flipCard(){
+  if(deck.length===0) return;
+  const card = document.getElementById('flashCard');
+  card.classList.add('animating');
+  setTimeout(()=>{ flipped = !flipped; renderFlash(); }, 150);
+  setTimeout(()=>{ card.classList.remove('animating'); }, 320);
+}
+
+document.getElementById('flashCard').addEventListener('click', flipCard);
+document.getElementById('flipBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  flipCard();
+});
+document.getElementById('prevBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  if(deckIndex>0){ deckIndex--; flipped=false; renderFlash(); }
+});
+document.getElementById('nextBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  if(deckIndex<deck.length-1){ deckIndex++; flipped=false; renderFlash(); }
+});
+document.getElementById('shuffleBtn').addEventListener('click', ()=> buildDeck(true));
+
+/* ================= MODE SWITCH ================= */
+document.getElementById('btnBrowse').addEventListener('click', ()=>{
+  mode='browse';
+  document.getElementById('btnBrowse').classList.add('active');
+  document.getElementById('btnFlash').classList.remove('active');
+  document.getElementById('browseView').style.display='';
+  document.getElementById('flashView').style.display='none';
+});
+document.getElementById('btnFlash').addEventListener('click', ()=>{
+  mode='flash';
+  document.getElementById('btnFlash').classList.add('active');
+  document.getElementById('btnBrowse').classList.remove('active');
+  document.getElementById('browseView').style.display='none';
+  document.getElementById('flashView').style.display='block';
+  buildDeck(false);
+});
+
+/* ================= SEARCH ================= */
+document.getElementById('searchInput').addEventListener('input', (e)=>{
+  searchTerm = e.target.value;
+  render();
+});
+
+/* ================= MASTER RENDER ================= */
+function render(){
+  buildTabs();
+  renderGrid();
+  if(mode==='flash') buildDeck(false);
+}
+
+render();
+</script>
+</body>
+</html>
